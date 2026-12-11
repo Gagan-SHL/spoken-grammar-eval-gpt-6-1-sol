@@ -1,0 +1,65 @@
+PARAMETERS frozen=203,263,360 trainable=725,148
+GROUP 0: sequence/decay tensors=14 parameters=565,376 lr=1e-05 weight_decay=0.01
+GROUP 1: sequence/no_decay tensors=20 parameters=3,585 lr=1e-05 weight_decay=0
+GROUP 2: fast/decay tensors=3 parameters=155,712 lr=0.001 weight_decay=0.01
+GROUP 3: fast/no_decay tensors=5 parameters=475 lr=0.001 weight_decay=0
+DATA train.csv: accepted=5 rejected=9 augmentation=True
+DATA val.csv: accepted=5 rejected=9 augmentation=False
+TRAIN PAYLOAD AUDIT readable=4 removed=1; no augmentation, no waveform cache
+CPU ONLY; LR rationale: conservative sequence-adapter updates (default 1e-5); faster layer-mixture/gate/head calibration (default 1e-3). Equal L1/MSE weights balance robust absolute error and stronger large-error penalties.
+EPOCH 1: total=2.267071 L1=1.619890 MSE=2.914253 gradient_norm(preclip_mean)=10.656910 steps=2 val_Pearson=0.684352 val_RMSE=1.592368 n=4
+SAVED verification_artifacts/default_checkpoint.pt
+EPOCH 2: total=2.022731 L1=1.481753 MSE=2.563708 gradient_norm(preclip_mean)=10.148578 steps=2 val_Pearson=0.766490 val_RMSE=1.593422 n=4
+SAVED verification_artifacts/default_checkpoint.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/210 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 210/210 [00:00<00:00, 15169.53it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-base-960h
+Key               | Status     | 
+------------------+------------+-
+lm_head.weight    | UNEXPECTED | 
+lm_head.bias      | UNEXPECTED | 
+masked_spec_embed | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 14638.64it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/content/train.py:117: UserWarning: CSV row 3: Error opening '/content/verification_artifacts/missing.wav': System error.
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 4: Error opening '/content/verification_artifacts/corrupt.wav': Format not recognised.
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 5: expected mono 16 kHz audio (no implicit resampling)
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 6: expected mono 16 kHz audio (no implicit resampling)
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 8: audio too short for wav2vec2 (minimum 400 samples)
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 9: score must be an integer from 1 to 5
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 10: score must be an integer from 1 to 5
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 11: score must be an integer from 1 to 5
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 12: empty id, transcript or audio path
+  warnings.warn(message)
+/content/train.py:141: UserWarning: Skipping id='nonfinite' on read: waveform contains NaN or infinity
+  warnings.warn(f"Skipping id={row['id']!r} on read: {exc}")

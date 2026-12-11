@@ -1,0 +1,59 @@
+PARAMETERS frozen=203,263,360 trainable=83,004
+GROUP 0: sequence/decay tensors=14 parameters=72,224 lr=1e-05 weight_decay=0.01
+GROUP 1: sequence/no_decay tensors=20 parameters=897 lr=1e-05 weight_decay=0
+GROUP 2: fast/decay tensors=3 parameters=9,744 lr=0.001 weight_decay=0.01
+GROUP 3: fast/no_decay tensors=5 parameters=139 lr=0.001 weight_decay=0
+DATA val.csv: accepted=5 rejected=9 augmentation=False
+TEST Pearson=0.176572 RMSE=1.577727 n=4
+WROTE verification_artifacts/preds.csv: 4 valid rows in original CSV order
+
+Loading weights:   0%|          | 0/210 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 210/210 [00:00<00:00, 4203.55it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-base-960h
+Key               | Status     | 
+------------------+------------+-
+lm_head.bias      | UNEXPECTED | 
+lm_head.weight    | UNEXPECTED | 
+masked_spec_embed | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 3960.70it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/content/train.py:117: UserWarning: CSV row 3: Error opening '/content/verification_artifacts/missing.wav': System error.
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 4: Error opening '/content/verification_artifacts/corrupt.wav': Format not recognised.
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 5: expected mono 16 kHz audio (no implicit resampling)
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 6: expected mono 16 kHz audio (no implicit resampling)
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 8: audio too short for wav2vec2 (minimum 400 samples)
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 9: score must be an integer from 1 to 5
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 10: score must be an integer from 1 to 5
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 11: score must be an integer from 1 to 5
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 12: empty id, transcript or audio path
+  warnings.warn(message)
+/content/train.py:141: UserWarning: Skipping id='nonfinite' on read: waveform contains NaN or infinity
+  warnings.warn(f"Skipping id={row['id']!r} on read: {exc}")

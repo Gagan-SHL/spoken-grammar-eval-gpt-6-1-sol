@@ -1,0 +1,5 @@
+# Install only in the CPU Colab runtime, NOT on the disk-constrained local host.
+torch>=2.6
+transformers==5.24.1
+soundfile>=0.12
+numpy>=1.24

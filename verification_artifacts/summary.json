@@ -1,0 +1,95 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cpu",
+    "cpu_only": true
+  },
+  "checks": [
+    {
+      "check": "unclean data and truncation",
+      "detail": "5 header-valid / 9 rejected; nonfinite payload skipped; first 6400 samples only",
+      "status": "PASS"
+    },
+    {
+      "check": "empty/invalid-only manifest and missing columns",
+      "detail": "clear ValueError, no fabricated labels",
+      "status": "PASS"
+    },
+    {
+      "check": "late disk-read failure",
+      "detail": "sample skipped without crashing collation",
+      "status": "PASS"
+    },
+    {
+      "check": "training payload audit and schedule sizing",
+      "detail": "nonfinite training payload removed before loader sizing; no augmentation/RNG draws/cache; 4 readable samples",
+      "status": "PASS"
+    },
+    {
+      "check": "train-only gain/noise",
+      "detail": "measured SNR=20.000000 dB; silence finite; fixed-seed augmentation exact",
+      "status": "PASS"
+    },
+    {
+      "check": "two-worker RNG streams",
+      "detail": "Python/NumPy/Torch reproducible; worker seeds and draws distinct",
+      "status": "PASS"
+    },
+    {
+      "check": "right-padding contract",
+      "detail": "collator overrides left-padding processors so packed GRU/audio slicing receive valid prefixes",
+      "status": "PASS"
+    },
+    {
+      "check": "real encoder padding, packing and fusion",
+      "detail": "frame lengths [5,17,19,19]; padded-value and single/batch invariance; gates sum to 1; scores bounded",
+      "status": "PASS"
+    },
+    {
+      "check": "masked mean/max pooling",
+      "detail": "hand-computed oracle excludes large padding values",
+      "status": "PASS"
+    },
+    {
+      "check": "optimizer and gradients",
+      "detail": "exactly four exhaustive/disjoint groups; all trainable tensors get finite gradients; frozen encoders get none",
+      "status": "PASS"
+    },
+    {
+      "check": "schedule",
+      "detail": "warmup/cosine rates=[0.3333, 0.6667, 1.0, 1.0, 0.9505, 0.8117, 0.6113, 0.3887, 0.1883, 0.0495, 0.0]; steps match optimizer updates",
+      "status": "PASS"
+    },
+    {
+      "check": "global metrics oracle",
+      "detail": "Pearson=0.894427191000, RMSE=0.707106781187; constant/singleton Pearson=nan",
+      "status": "PASS"
+    },
+    {
+      "check": "train.py end-to-end",
+      "detail": "2 CPU epochs, 2 optimizer steps/epoch; all-invalid batches skipped; loss/gradient/validation reports and checkpoint saved",
+      "status": "PASS"
+    },
+    {
+      "check": "test.py/checkpoint round-trip and CSV order",
+      "detail": "ids z,a,z,b; n=4; Pearson=0.176572; RMSE=1.577727; frozen weights omitted; HF revisions pinned",
+      "status": "PASS"
+    },
+    {
+      "check": "inference batch/worker invariance",
+      "detail": "batch_size=1,num_workers=0 agrees with batch_size=2,num_workers=2",
+      "status": "PASS"
+    },
+    {
+      "check": "full two-worker training reproducibility",
+      "detail": "all checkpoint trainable tensors and validation metrics bitwise identical across repeated seeded runs",
+      "status": "PASS"
+    }
+  ],
+  "final_metrics": {
+    "pearson": 0.17657218542494219,
+    "rmse": 1.577727201595369,
+    "n": 4
+  },
+  "checkpoint_bytes": 346565
+}

@@ -1,0 +1,135 @@
+VERSIONS 3.13.18 2.14.1+cpu
+/content/train.py:117: UserWarning: CSV row 3: Error opening '/content/verification_artifacts/missing.wav': System error.
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 4: Error opening '/content/verification_artifacts/corrupt.wav': Format not recognised.
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 5: expected mono 16 kHz audio (no implicit resampling)
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 6: expected mono 16 kHz audio (no implicit resampling)
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 8: audio too short for wav2vec2 (minimum 400 samples)
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 9: score must be an integer from 1 to 5
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 10: score must be an integer from 1 to 5
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 11: score must be an integer from 1 to 5
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 12: empty id, transcript or audio path
+  warnings.warn(message)
+DATA val.csv: accepted=5 rejected=9 augmentation=False
+/content/train.py:141: UserWarning: Skipping id='nonfinite' on read: waveform contains NaN or infinity
+  warnings.warn(f"Skipping id={row['id']!r} on read: {exc}")
+PASS unclean data and truncation: 5 header-valid / 9 rejected; nonfinite payload skipped; first 6400 samples only
+/content/train.py:117: UserWarning: CSV row 2: could not convert string to float: ''
+  warnings.warn(message)
+/content/train.py:117: UserWarning: CSV row 2: score must be an integer from 1 to 5
+  warnings.warn(message)
+PASS empty/invalid-only manifest and missing columns: clear ValueError, no fabricated labels
+DATA vanish.csv: accepted=1 rejected=0 augmentation=False
+/content/train.py:141: UserWarning: Skipping id='z' on read: file vanished after validation
+  warnings.warn(f"Skipping id={row['id']!r} on read: {exc}")
+PASS late disk-read failure: sample skipped without crashing collation
+DATA train.csv: accepted=5 rejected=9 augmentation=True
+TRAIN PAYLOAD AUDIT readable=4 removed=1; no augmentation, no waveform cache
+PASS training payload audit and schedule sizing: nonfinite training payload removed before loader sizing; no augmentation/RNG draws/cache; 4 readable samples
+PASS train-only gain/noise: measured SNR=20.000000 dB; silence finite; fixed-seed augmentation exact
+PASS two-worker RNG streams: Python/NumPy/Torch reproducible; worker seeds and draws distinct
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/210 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 210/210 [00:00<00:00, 4760.82it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-base-960h
+Key               | Status     | 
+------------------+------------+-
+lm_head.weight    | UNEXPECTED | 
+lm_head.bias      | UNEXPECTED | 
+masked_spec_embed | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 5311.05it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+PASS right-padding contract: collator overrides left-padding processors so packed GRU/audio slicing receive valid prefixes
+PASS real encoder padding, packing and fusion: frame lengths [5,17,19,19]; padded-value and single/batch invariance; gates sum to 1; scores bounded
+PASS masked mean/max pooling: hand-computed oracle excludes large padding values
+PARAMETERS frozen=203,263,360 trainable=83,004
+GROUP 0: sequence/decay tensors=14 parameters=72,224 lr=1e-05 weight_decay=0.01
+GROUP 1: sequence/no_decay tensors=20 parameters=897 lr=1e-05 weight_decay=0
+GROUP 2: fast/decay tensors=3 parameters=9,744 lr=0.001 weight_decay=0.01
+GROUP 3: fast/no_decay tensors=5 parameters=139 lr=0.001 weight_decay=0
+PASS optimizer and gradients: exactly four exhaustive/disjoint groups; all trainable tensors get finite gradients; frozen encoders get none
+PASS schedule: warmup/cosine rates=[0.3333, 0.6667, 1.0, 1.0, 0.9505, 0.8117, 0.6113, 0.3887, 0.1883, 0.0495, 0.0]; steps match optimizer updates
+PASS global metrics oracle: Pearson=0.894427191000, RMSE=0.707106781187; constant/singleton Pearson=nan
+RUN /usr/bin/python3 train.py --train_csv verification_artifacts/train.csv --val_csv verification_artifacts/val.csv --epochs 2 --d 32 --dropout 0 --max_audio_sec 0.4 --max_text_tokens 32 --batch_size 2 --num_workers 2 --threads 2 --checkpoint verification_artifacts/checkpoint.pt
+PARAMETERS frozen=203,263,360 trainable=83,004
+GROUP 0: sequence/decay tensors=14 parameters=72,224 lr=1e-05 weight_decay=0.01
+GROUP 1: sequence/no_decay tensors=20 parameters=897 lr=1e-05 weight_decay=0
+GROUP 2: fast/decay tensors=3 parameters=9,744 lr=0.001 weight_decay=0.01
+GROUP 3: fast/no_decay tensors=5 parameters=139 lr=0.001 weight_decay=0
+DATA train.csv: accepted=5 rejected=9 augmentation=True
+DATA val.csv: accepted=5 rejected=9 augmentation=False
+TRAIN PAYLOAD AUDIT readable=4 removed=1; no augmentation, no waveform cache
+CPU ONLY; LR rationale: conservative sequence-adapter updates (default 1e-5); faster layer-mixture/gate/head calibration (default 1e-3). Equal L1/MSE weights balance robust absolute error and stronger large-error penalties.
+EPOCH 1: total=2.034897 L1=1.518967 MSE=2.550827 gradient_norm(preclip_mean)=8.559039 steps=2 val_Pearson=0.124131 val_RMSE=1.578715 n=4
+SAVED verification_artifacts/checkpoint.pt
+EPOCH 2: total=2.011643 L1=1.507308 MSE=2.515978 gradient_norm(preclip_mean)=8.293397 steps=2 val_Pearson=0.176572 val_RMSE=1.577727 n=4
+SAVED verification_artifacts/checkpoint.pt
+
+PASS train.py end-to-end: 2 CPU epochs, 2 optimizer steps/epoch; all-invalid batches skipped; loss/gradient/validation reports and checkpoint saved
+RUN /usr/bin/python3 test.py --checkpoint verification_artifacts/checkpoint.pt --csv verification_artifacts/val.csv --output verification_artifacts/preds.csv --batch_size 2 --num_workers 2 --threads 2
+PARAMETERS frozen=203,263,360 trainable=83,004
+GROUP 0: sequence/decay tensors=14 parameters=72,224 lr=1e-05 weight_decay=0.01
+GROUP 1: sequence/no_decay tensors=20 parameters=897 lr=1e-05 weight_decay=0
+GROUP 2: fast/decay tensors=3 parameters=9,744 lr=0.001 weight_decay=0.01
+GROUP 3: fast/no_decay tensors=5 parameters=139 lr=0.001 weight_decay=0
+DATA val.csv: accepted=5 rejected=9 augmentation=False
+TEST Pearson=0.176572 RMSE=1.577727 n=4
+WROTE verification_artifacts/preds.csv: 4 valid rows in original CSV order
+
+PASS test.py/checkpoint round-trip and CSV order: ids z,a,z,b; n=4; Pearson=0.176572; RMSE=1.577727; frozen weights omitted; HF revisions pinned
+RUN /usr/bin/python3 test.py --checkpoint verification_artifacts/checkpoint.pt --csv verification_artifacts/val.csv --output verification_artifacts/preds.csv --batch_size 1 --num_workers 0 --threads 2
+PARAMETERS frozen=203,263,360 trainable=83,004
+GROUP 0: sequence/decay tensors=14 parameters=72,224 lr=1e-05 weight_decay=0.01
+GROUP 1: sequence/no_decay tensors=20 parameters=897 lr=1e-05 weight_decay=0
+GROUP 2: fast/decay tensors=3 parameters=9,744 lr=0.001 weight_decay=0.01
+GROUP 3: fast/no_decay tensors=5 parameters=139 lr=0.001 weight_decay=0
+DATA val.csv: accepted=5 rejected=9 augmentation=False
+TEST Pearson=0.176572 RMSE=1.577727 n=4
+WROTE verification_artifacts/preds.csv: 4 valid rows in original CSV order
+
+PASS inference batch/worker invariance: batch_size=1,num_workers=0 agrees with batch_size=2,num_workers=2
+RUN /usr/bin/python3 train.py --train_csv verification_artifacts/train.csv --val_csv verification_artifacts/val.csv --epochs 2 --d 32 --dropout 0 --max_audio_sec 0.4 --max_text_tokens 32 --batch_size 2 --num_workers 2 --threads 2 --checkpoint verification_artifacts/checkpoint.pt
+PARAMETERS frozen=203,263,360 trainable=83,004
+GROUP 0: sequence/decay tensors=14 parameters=72,224 lr=1e-05 weight_decay=0.01
+GROUP 1: sequence/no_decay tensors=20 parameters=897 lr=1e-05 weight_decay=0
+GROUP 2: fast/decay tensors=3 parameters=9,744 lr=0.001 weight_decay=0.01
+GROUP 3: fast/no_decay tensors=5 parameters=139 lr=0.001 weight_decay=0
+DATA train.csv: accepted=5 rejected=9 augmentation=True
+DATA val.csv: accepted=5 rejected=9 augmentation=False
+TRAIN PAYLOAD AUDIT readable=4 removed=1; no augmentation, no waveform cache
+CPU ONLY; LR rationale: conservative sequence-adapter updates (default 1e-5); faster layer-mixture/gate/head calibration (default 1e-3). Equal L1/MSE weights balance robust absolute error and stronger large-error penalties.
+EPOCH 1: total=2.034897 L1=1.518967 MSE=2.550827 gradient_norm(preclip_mean)=8.559039 steps=2 val_Pearson=0.124131 val_RMSE=1.578715 n=4
+SAVED verification_artifacts/checkpoint.pt
+EPOCH 2: total=2.011643 L1=1.507308 MSE=2.515978 gradient_norm(preclip_mean)=8.293397 steps=2 val_Pearson=0.176572 val_RMSE=1.577727 n=4
+SAVED verification_artifacts/checkpoint.pt
+
+PASS full two-worker training reproducibility: all checkpoint trainable tensors and validation metrics bitwise identical across repeated seeded runs
+ALL 16 CHECKS PASSED {"pearson": 0.17657218542494219, "rmse": 1.577727201595369, "n": 4}

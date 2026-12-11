@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Validation never calls augmentation",
+    "All-invalid/mixed batches: clear error or exactly one actual scheduler update",
+    "Empty evaluation fails rather than fabricating metrics",
+    "Checkpoint rejects missing trainable tensors",
+    "400-sample/60-second CPU boundary forward passes: 1/2999 frames, bounded finite scores (24.70 s)",
+    "Default d=128/dropout=0.1: two epochs with two workers, repeated training bitwise identical"
+  ],
+  "default_metrics": {
+    "pearson": 0.7664896340907255,
+    "rmse": 1.5934224635227119,
+    "n": 4
+  },
+  "boundary_seconds": 24.703372875999776
+}
